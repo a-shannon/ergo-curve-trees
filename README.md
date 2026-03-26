@@ -16,27 +16,27 @@ A **Curve Tree** is an algebraic accumulator that leverages the reciprocal-order
 ## Architecture
 
 ```
-                    ┌─────────────────────────────────────┐
+                    ┌──────────────────────────────────────┐
                     │            On-Chain (L1)             │
                     │                                      │
-                    │  CurveTreeVerifier-v6.es              │
+                    │  CurveTreeVerifier-v6.es             │
                     │  ├─ L0: E1 Pedersen (expUnsigned)    │
                     │  ├─ L1: E2 Straus-Shamir (projective)│
                     │  ├─ L2: E1 Pedersen → root compare   │
                     │  └─ Prover-Assisted Z⁻¹ verification │
                     │                                      │
-                    └──────────────┬──────────────────────-─┘
+                    └──────────────┬─────────────────────-─┘
                                    │ Context Extensions
                     ┌──────────────┴──────────────────────-─┐
                     │           Off-Chain (Prover)          │
-                    │                                      │
+                    │                                       │
                     │  TypeScript/Node.js                   │
                     │  ├─ curve-tree.ts    (tree builder)   │
                     │  ├─ pedersen.ts      (Pedersen hash)  │
-                    │  ├─ secq256k1.ts     (field math)    │
-                    │  ├─ generators.ts    (curve points)  │
-                    │  ├─ deploy-v6.ts     (deployment)    │
-                    │  └─ spend-testnet.ts (verification)  │
+                    │  ├─ secq256k1.ts     (field math)     │
+                    │  ├─ generators.ts    (curve points)   │
+                    │  ├─ deploy-v6.ts     (deployment)     │
+                    │  └─ spend-testnet.ts (verification)   │
                     └──────────────────────────────────────-┘
 ```
 
