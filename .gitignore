@@ -1,0 +1,7 @@
+node_modules/
+dist/
+*.log
+.env
+deploy_*_result.json
+spend_result.json
+spend_debug.json
